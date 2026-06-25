@@ -161,8 +161,13 @@ class Config:
             errors.append("SECRET_KEY must be configured for production")
         if not cls.LLM_API_KEY:
             errors.append("LLM_API_KEY 未配置")
+        # ZEP is OPTIONAL: it powers the knowledge-graph profile-generation path. The OASIS
+        # simulation RUNNER itself only needs the LLM, so the app boots + runs sims without Zep
+        # (graph/profile-from-graph features degrade with a clear error). Set ZEP_API_KEY to enable them.
         if not cls.ZEP_API_KEY:
-            errors.append("ZEP_API_KEY 未配置")
+            import logging
+            logging.getLogger(__name__).warning(
+                "ZEP_API_KEY not set -- knowledge-graph profile generation disabled; OASIS sim runs from provided profiles only")
         return errors
 
     @classmethod
