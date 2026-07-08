@@ -1,6 +1,7 @@
 """Simulation API route module extracted from the legacy god-file facade."""
 
 import os
+from ..utils.paths import contained_join
 import traceback
 
 from flask import jsonify, request, send_file
@@ -25,7 +26,7 @@ logger = get_logger('mirofish.api.simulation')
 
 def _get_simulation_dir(simulation_id: str) -> str:
     """Resolve a simulation working directory from the configured data root."""
-    return os.path.join(Config.OASIS_SIMULATION_DATA_DIR, simulation_id)
+    return contained_join(Config.OASIS_SIMULATION_DATA_DIR, simulation_id)
 
 
 @simulation_bp.route('/start', methods=['POST'])

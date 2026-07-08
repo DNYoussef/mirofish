@@ -4,6 +4,7 @@ OASIS模拟运行器
 """
 
 import os
+from ..utils.paths import contained_join
 import sys
 import json
 import time
@@ -230,7 +231,7 @@ class SimulationRunner:
 
     @classmethod
     def _simulation_dir(cls, simulation_id: str) -> str:
-        return os.path.join(cls.RUN_STATE_DIR, simulation_id)
+        return contained_join(cls.RUN_STATE_DIR, simulation_id)
 
     @classmethod
     def _run_state_path(cls, simulation_id: str) -> str:

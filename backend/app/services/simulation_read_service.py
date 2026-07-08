@@ -7,6 +7,7 @@ route module can stay focused on HTTP adaptation.
 import csv
 import json
 import os
+from ..utils.paths import contained_join
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
@@ -25,7 +26,7 @@ class SimulationReadNotFound(ValueError):
 
 
 def _simulation_dir(simulation_id: str) -> str:
-    return os.path.join(Config.OASIS_SIMULATION_DATA_DIR, simulation_id)
+    return contained_join(Config.OASIS_SIMULATION_DATA_DIR, simulation_id)
 
 
 def resolve_report_id_for_simulation(simulation_id: str) -> Optional[str]:
