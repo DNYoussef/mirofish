@@ -7,7 +7,7 @@ available as reversible history, not as an active product.
 
 Security hardening applied before archival:
 
-- The three raw simulation-directory resolvers now use
+- All five previously raw request-derived simulation-directory resolvers use
   `utils.paths.contained_join`, which rejects path traversal instead of joining
   request input directly into the data root.
 
