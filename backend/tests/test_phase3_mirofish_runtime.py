@@ -289,9 +289,11 @@ def test_prepared_check_reports_ready_without_mutating_state_json(monkeypatch, t
 
 def test_simulation_directory_resolvers_contain_paths(monkeypatch, tmp_path):
     install_external_stubs(monkeypatch)
+    import app.api.simulation_prepare_routes as prepare_routes
     import app.api.simulation_run_routes as run_routes
     import app.services.simulation_read_service as read_service
     from app.services.simulation_runner import SimulationRunner
+    from app.services.zep_tools import ZepToolsService
 
     simulation_root = tmp_path / "simulations"
     run_root = tmp_path / "runs"
@@ -313,3 +315,8 @@ def test_simulation_directory_resolvers_contain_paths(monkeypatch, tmp_path):
     assert SimulationRunner._run_state_path("sim_path") == str(
         run_root.resolve() / "sim_path" / "run_state.json"
     )
+    for traversal in ("../escape", f"../{simulation_root.name}-sibling"):
+        with pytest.raises(ValueError, match="escapes simulation root"):
+            prepare_routes._check_simulation_prepared(traversal)
+        with pytest.raises(ValueError, match="escapes simulation root"):
+            ZepToolsService._load_agent_profiles(object(), traversal)
