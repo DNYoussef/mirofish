@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from zep_cloud.client import Zep
 
 from ..config import Config
+from ..utils.paths import contained_join
 from ..utils.logger import get_logger
 from ..utils.llm_client import LLMClient
 from ..utils.zep_paging import fetch_all_nodes, fetch_all_edges
@@ -1508,7 +1509,7 @@ class ZepToolsService:
         import csv
         
         # 构建人设文件路径
-        sim_dir = os.path.join(Config.OASIS_SIMULATION_DATA_DIR, simulation_id)
+        sim_dir = contained_join(Config.OASIS_SIMULATION_DATA_DIR, simulation_id)
         
         profiles = []
         

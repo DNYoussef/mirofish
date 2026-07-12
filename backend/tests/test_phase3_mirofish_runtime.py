@@ -287,14 +287,43 @@ def test_prepared_check_reports_ready_without_mutating_state_json(monkeypatch, t
     assert state_path.read_text(encoding="utf-8") == before
 
 
-def test_simulation_runner_centralizes_run_state_paths(monkeypatch, tmp_path):
-    _, runner = load_runner(monkeypatch, tmp_path)
-    source = (BACKEND_ROOT / "app" / "services" / "simulation_runner.py").read_text(encoding="utf-8")
+def test_simulation_directory_resolvers_contain_paths(monkeypatch, tmp_path):
+    install_external_stubs(monkeypatch)
+    import app.api.simulation_prepare_routes as prepare_routes
+    import app.api.simulation_run_routes as run_routes
+    import app.services.simulation_read_service as read_service
+    from app.services.simulation_runner import SimulationRunner
+    from app.services.zep_tools import ZepToolsService
 
-    assert runner._simulation_dir("sim_path") == str(Path(runner.RUN_STATE_DIR) / "sim_path")
-    assert runner._run_state_path("sim_path") == str(
-        Path(runner.RUN_STATE_DIR) / "sim_path" / "run_state.json"
+    simulation_root = tmp_path / "simulations"
+    run_root = tmp_path / "runs"
+    monkeypatch.setattr(run_routes.Config, "OASIS_SIMULATION_DATA_DIR", str(simulation_root))
+    monkeypatch.setattr(SimulationRunner, "RUN_STATE_DIR", str(run_root))
+
+    resolvers = (
+        (run_routes._get_simulation_dir, simulation_root),
+        (read_service._simulation_dir, simulation_root),
+        (SimulationRunner._simulation_dir, run_root),
     )
-    assert source.count("os.path.join(cls.RUN_STATE_DIR") == 1
-    assert "def _simulation_dir" in source
-    assert "def _run_state_path" in source
+    for resolver, root in resolvers:
+        assert Path(resolver("sim_path")) == root.resolve() / "sim_path"
+        for traversal in (
+            "../escape",
+            f"../{root.name}-sibling",
+            str(tmp_path / "absolute-escape"),
+        ):
+            with pytest.raises(ValueError, match="escapes simulation root"):
+                resolver(traversal)
+
+    assert SimulationRunner._run_state_path("sim_path") == str(
+        run_root.resolve() / "sim_path" / "run_state.json"
+    )
+    for traversal in (
+        "../escape",
+        f"../{simulation_root.name}-sibling",
+        str(tmp_path / "absolute-escape"),
+    ):
+        with pytest.raises(ValueError, match="escapes simulation root"):
+            prepare_routes._check_simulation_prepared(traversal)
+        with pytest.raises(ValueError, match="escapes simulation root"):
+            ZepToolsService._load_agent_profiles(object(), traversal)
