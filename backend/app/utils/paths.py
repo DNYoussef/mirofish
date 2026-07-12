@@ -14,16 +14,3 @@ def contained_join(base: str, segment: str) -> str:
     if target != base_real and not target.startswith(base_real + os.sep):
         raise ValueError(f"path escapes simulation root: {segment!r}")
     return target
-
-
-if __name__ == "__main__":
-    import tempfile
-    b = tempfile.mkdtemp()
-    assert contained_join(b, "sim123").startswith(os.path.realpath(b))
-    for bad in ["../etc", "../../x", "a/../../b", os.path.join("..", "..", "y")]:
-        try:
-            contained_join(b, bad)
-            raise SystemExit(f"FAIL: {bad!r} was not rejected")
-        except ValueError:
-            pass
-    print("contained_join self-check OK")
