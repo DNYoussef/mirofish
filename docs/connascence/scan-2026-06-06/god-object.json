@@ -1,0 +1,68 @@
+{
+  "analyzer": "god_object",
+  "path": "D:\\Projects\\mirofish",
+  "success": true,
+  "threshold": 15,
+  "violations": [
+    {
+      "description": "God Object detected: Class 'ProjectManager' has 16 methods (threshold: 15)",
+      "file_path": "D:\\Projects\\mirofish\\backend\\app\\models\\project.py",
+      "id": "god_object_ProjectManager_project",
+      "line_number": 102,
+      "rule_id": "GOD_OBJECT_METHODS",
+      "severity": "high",
+      "type": "CoA",
+      "weight": 4.0
+    },
+    {
+      "description": "God Object detected: Class 'OasisProfileGenerator' has 22 methods (threshold: 15)",
+      "file_path": "D:\\Projects\\mirofish\\backend\\app\\services\\oasis_profile_generator.py",
+      "id": "god_object_OasisProfileGenerator_oasis_profile_generator",
+      "line_number": 142,
+      "rule_id": "GOD_OBJECT_METHODS",
+      "severity": "high",
+      "type": "CoA",
+      "weight": 4.0
+    },
+    {
+      "description": "God Object detected: Class 'ReportLogger' has 17 methods (threshold: 15)",
+      "file_path": "D:\\Projects\\mirofish\\backend\\app\\services\\report_agent.py",
+      "id": "god_object_ReportLogger_report_agent",
+      "line_number": 35,
+      "rule_id": "GOD_OBJECT_METHODS",
+      "severity": "high",
+      "type": "CoA",
+      "weight": 4.0
+    },
+    {
+      "description": "God Object detected: Class 'ReportManager' has 28 methods (threshold: 15)",
+      "file_path": "D:\\Projects\\mirofish\\backend\\app\\services\\report_agent.py",
+      "id": "god_object_ReportManager_report_agent",
+      "line_number": 1883,
+      "rule_id": "GOD_OBJECT_METHODS",
+      "severity": "high",
+      "type": "CoA",
+      "weight": 4.0
+    },
+    {
+      "description": "God Object detected: Class 'SimulationRunner' has 31 methods (threshold: 15)",
+      "file_path": "D:\\Projects\\mirofish\\backend\\app\\services\\simulation_runner.py",
+      "id": "god_object_SimulationRunner_simulation_runner",
+      "line_number": 198,
+      "rule_id": "GOD_OBJECT_METHODS",
+      "severity": "high",
+      "type": "CoA",
+      "weight": 4.0
+    },
+    {
+      "description": "God Object detected: Class 'ZepToolsService' has 23 methods (threshold: 15)",
+      "file_path": "D:\\Projects\\mirofish\\backend\\app\\services\\zep_tools.py",
+      "id": "god_object_ZepToolsService_zep_tools",
+      "line_number": 400,
+      "rule_id": "GOD_OBJECT_METHODS",
+      "severity": "high",
+      "type": "CoA",
+      "weight": 4.0
+    }
+  ]
+}
